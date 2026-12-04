@@ -72,7 +72,7 @@ approval before deployment steps or production environment secrets are available
 
 ## SECRETS
 
-1. The beta and production deployment jobs run the Ansible playbook from the checked-out infrastructure repository and use `ANSIBLE_VAULT_PASSWORD` to decrypt `Operations_ServiceIndex_Infrastructure/ansible/passwords.yml`. In GitHub, this secret is stored in the `beta` and `production` environments in [OOperations_ServiceIndex_Django](https://github.com/access-ci-org/Operations_ServiceIndex_Django), under **Settings → Secrets and variables > Runners**.
+1. The beta and production deployment jobs run the Ansible playbook from the checked-out infrastructure repository and use `ANSIBLE_VAULT_PASSWORD` to decrypt `Operations_ServiceIndex_Infrastructure/ansible/passwords.yml`. In GitHub, this secret is stored in the `beta` and `production` environments in [OOperations_ServiceIndex_Django](https://github.com/access-ci-org/Operations_ServiceIndex_Django), under **Settings → Secrets and variables > Actions**.
 2. [Operations_ServiceIndex_Django](https://github.com/access-ci-org/Operations_ServiceIndex_Django), on the other hand as a secret stored as `INFRASTRUCTURE_REPO_TOKEN` because it is needed to check out the infra code that deploys the app code itself. This secret expires on June 29, 2027, is scoped for `repo`. ACCESS-CI's org account in GitHub does not allow org level secrets that can be run at the org level so this secret needs to be rotated using the same LABEL: `INFRASTRUCTURE_REPO_TOKEN` (from within one of the repo admin's personal accounts) and added to the Django code actions secrets because the defined variable is in the GitHub Workflow that way.
 3. This secret is also stored in AWS Secrets manager as: `Service-Index-Infrastructure-ghptoken`
 
