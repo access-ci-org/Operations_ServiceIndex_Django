@@ -1,3 +1,6 @@
+v2.8.4 2026-12-08 jlambertson
+- adding access_ci_django_sso_middleware.middleware.ACCESSCISSOMiddleware
+
 v2.8.3 2026-10-08 jlambertson
 - switching migrations gate to application.yml from ci deploy-beta/production in order to make manual and automatied deploys more uniform
 
