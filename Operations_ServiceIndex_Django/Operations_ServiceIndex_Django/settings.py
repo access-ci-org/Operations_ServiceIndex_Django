@@ -87,6 +87,9 @@ LOGIN_URL = "/accounts/cilogon/login/"
 LOGIN_REDIRECT_URL = "/services/login"
 SOCIALACCOUNT_ADAPTER = "services.adapters.CILogonSignupAdapter"
 SOCIALACCOUNT_ONLY = True
+SOCIALACCOUNT_STORE_TOKENS = True
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_LOGIN_ON_GET = True
 # SOCIALACCOUNT_STORE_TOKENS = True
 
 MIDDLEWARE = [
@@ -95,6 +98,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "access_ci_django_sso_middleware.middleware.ACCESSCISSOMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
